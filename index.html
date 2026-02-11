@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Husband ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    font-family:Poppins;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+    overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+}
+h1{font-family:Dancing Script;font-size:70px}
+p{margin:15px;font-size:20px}
+
+button{
+    padding:12px 28px;
+    border:none;
+    border-radius:30px;
+    background:#ff2e63;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+/* GALLERY */
+.gallery{
+    padding:60px;
+    text-align:center;
+    background:white;
+    color:#333;
+}
+.images{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    margin-top:30px;
+}
+.images img{
+    width:100%;
+    border-radius:15px;
+    transition:.4s;
+}
+.images img:hover{transform:scale(1.05)}
+
+/* REASONS */
+.reasons{
+    padding:60px;
+    text-align:center;
+}
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:20px;
+}
+.card{
+    background:white;
+    color:#333;
+    padding:25px;
+    border-radius:15px;
+    width:250px;
+}
+
+/* LETTER POPUP */
+.letter{
+    position:fixed;
+    inset:0;
+    background:#000000cc;
+    display:none;
+    justify-content:center;
+    align-items:center;
+}
+.box{
+    background:white;
+    color:#333;
+    padding:40px;
+    border-radius:15px;
+    max-width:600px;
+    text-align:center;
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    bottom:-50px;
+    font-size:24px;
+    animation:float 6s linear infinite;
+}
+@keyframes float{
+    to{transform:translateY(-110vh);opacity:0}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HERO -->
+<section class="hero">
+    <h1>Happy Valentine My Husband ❤️</h1>
+    <p>You are my best friend, my soulmate & my forever 💕</p>
+    <button onclick="openLetter()">Read My Love Letter 💌</button>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery">
+    <h2>Our Beautiful Memories 📸</h2>
+    <div class="images">
+        <img src="DSC07296.JPG">
+                <img src="DSC_7639.JPG">
+
+        <img src="DSC07310.JPG">
+        <img src="DSC_7653.JPG">
+    </div>
+</section>
+
+<!-- REASONS -->
+<section class="reasons">
+    <h2>Reasons I Love You ❤️</h2>
+    <div class="cards">
+        <div class="card">You always support me 🤗</div>
+        <div class="card">You make me laugh 😄</div>
+        <div class="card">You care for me deeply 💕</div>
+        <div class="card">You are my forever home 🏡</div>
+    </div>
+    <button onclick="proposal()">Will You Be Mine Forever? 💍</button>
+</section>
+
+<!-- LOVE LETTER -->
+<div class="letter" id="letter">
+  <div class="box">
+      <h2>My Dear Husband ❤️</h2>
+      <p>
+      Thank you for loving me, caring for me, and standing by my side.  
+      Life with you is a dream come true 💖  
+      I promise to love you forever and always.
+      </p>
+      <br>
+      <button onclick="closeLetter()">Close</button>
+  </div>
+</div>
+
+<script>
+// Floating hearts
+function createHeart(){
+ let heart=document.createElement("div");
+ heart.className="heart";
+ heart.innerHTML="💖";
+ heart.style.left=Math.random()*100+"vw";
+ heart.style.fontSize=Math.random()*20+20+"px";
+ document.body.appendChild(heart);
+ setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,300);
+
+// Love letter popup
+function openLetter(){ letter.style.display="flex"; }
+function closeLetter(){ letter.style.display="none"; }
+
+// Proposal alert
+function proposal(){
+ alert("I LOVE YOU FOREVER ❤️");
+}
+</script>
+
+</body>
+</html>
